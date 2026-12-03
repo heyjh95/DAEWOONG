@@ -1,0 +1,71 @@
+.header {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+  margin: 0 40px;
+  border: 1px solid #f00;
+}
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #f00;
+}
+.header .container .logo {
+  position: absolute;
+  left: 0;
+  border: 1px solid #f00;
+}
+.header .container .logo img {
+  align-items: center;
+  width: 200px;
+  margin: 20px;
+}
+.header .container .nav .list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #f00;
+  gap: 40px;
+}
+.header .container .nav .list li {
+  padding: 10px 20px;
+  font-size: 22px;
+  font-weight: 700;
+  border: 1px solid #f00;
+}
+.header .container .menubar {
+  display: flex;
+  position: absolute;
+  right: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  border: 1px solid #f00;
+}
+.header .container .menubar .help {
+  padding: 5px 10px;
+  border: 1px solid #f00;
+}
+.header .container .menubar .lang {
+  padding: 5px 10px;
+  border: 1px solid #f00;
+}
+.header .container .menubar .search {
+  padding: 5px 10px;
+  border: 1px solid #f00;
+}
+.header .container .menubar .menu {
+  padding: 5px 10px;
+  border: 1px solid #f00;
+}
+
+.main .section01 {
+  width: 100%;
+  height: 100vh;
+  background-color: #111;
+}
