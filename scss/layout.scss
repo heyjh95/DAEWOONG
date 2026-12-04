@@ -10,8 +10,12 @@
   width: 100%;
   height: 120px;
   padding: 0 40px;
-  background-color: #fff;
-  transition: transform 0.4s;
+  background-color: transparent;
+  color: black;
+  transition:
+    transform 0.4s,
+    background-color 0.4s,
+    color 0.4s;
   .container {
     display: flex;
     position: relative;
@@ -36,6 +40,9 @@
           padding: 10px 20px;
           font-size: 22px;
           font-weight: 700;
+          &.dark {
+            color: #222;
+          }
         }
       }
     }
@@ -64,6 +71,12 @@
   }
   &.hide {
     transform: translateY(-100%);
+  }
+  &.dark {
+    background-color: #fff;
+  }
+  &.active {
+    color: $sub-color;
   }
 }
 .main {

@@ -10,8 +10,9 @@
   width: 100%;
   height: 120px;
   padding: 0 40px;
-  background-color: #fff;
-  transition: transform 0.4s;
+  background-color: transparent;
+  color: black;
+  transition: transform 0.4s, background-color 0.4s, color 0.4s;
 }
 .header .container {
   display: flex;
@@ -39,6 +40,9 @@
   font-size: 22px;
   font-weight: 700;
 }
+.header .container .nav .list li.dark {
+  color: #222;
+}
 .header .container .menubar {
   display: flex;
   position: absolute;
@@ -63,6 +67,12 @@
 }
 .header.hide {
   transform: translateY(-100%);
+}
+.header.dark {
+  background-color: #fff;
+}
+.header.active {
+  color: #ff5026;
 }
 
 .main {
