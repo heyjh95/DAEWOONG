@@ -143,6 +143,7 @@
   flex: 1;
   flex-direction: column;
   gap: 24px;
+  border: 1px solid #fff;
 }
 .main .section01 .container .right01 .bottom02 .left03 .top,
 .main .section01 .container .right01 .bottom02 .left03 .bottom {
@@ -151,6 +152,7 @@
   border: 1px solid #f00;
 }
 .main .section01 .container .right01 .bottom02 .right03 {
+  border: 1px solid #fff;
   display: flex;
   flex: 1;
   flex-direction: column;

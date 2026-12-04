@@ -147,7 +147,7 @@
             flex: 1;
             flex-direction: column;
             gap: 24px;
-
+            border: 1px solid #fff;
             .top,
             .bottom {
               flex: 1;
@@ -158,6 +158,7 @@
 
           // 아래 오른쪽
           .right03 {
+            border: 1px solid #fff;
             display: flex;
             flex: 1;
             flex-direction: column;
