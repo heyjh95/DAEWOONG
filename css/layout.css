@@ -1,3 +1,4 @@
+/* Grayscale */
 .header {
   display: flex;
   position: fixed;
@@ -73,7 +74,6 @@
   max-width: 1400px;
   height: calc(100vh - 100px);
   margin: 0 auto;
-  background-color: #111;
 }
 .main .section01 .container {
   display: flex;
@@ -81,48 +81,90 @@
   align-items: center;
   justify-content: center;
   gap: 24px;
-  width: 100%;
+  min-width: 0;
   height: 100%;
-  border: 1px solid #00f;
 }
 .main .section01 .container .left01 {
   display: flex;
   flex: 1;
   flex-direction: column;
+  min-width: 0;
   height: 100%;
-  background-color: brown;
-  border: 1px solid #f00;
+  border: 1px solid #00f;
 }
-.main .section01 .container .left01 .img {
-  flex-shrink: 0;
-  width: 100%;
-  height: 400px;
+.main .section01 .container .left01 .top {
+  display: flex;
+  flex: 3;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  height: 75%;
+  color: #fff;
+  background-color: rgba(54, 48, 48, 0.5);
+  border-radius: 24px;
+}
+.main .section01 .container .left01 .top .heading01 {
+  padding: 0 20px;
+  font-size: 36px;
+  font-weight: 800;
+}
+.main .section01 .container .left01 .top .img-box {
+  display: flex;
+  flex: 1;
   overflow: hidden;
 }
-.main .section01 .container .left01 .img img {
+.main .section01 .container .left01 .top .img-box img {
   width: 100%;
   height: 100%;
+  padding: 0 12px;
   -o-object-fit: cover;
      object-fit: cover;
+}
+.main .section01 .container .left01 .top .content {
+  display: flex;
+  position: relative;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px 10px 20px 10px;
+  border: 1px solid #f00;
+  border-radius: 24px;
+}
+.main .section01 .container .left01 .top .content .heading02 {
+  font-size: 36px;
+  font-weight: 700;
+  border: 1px solid #f00;
+}
+.main .section01 .container .left01 .top .content p {
+  font-size: 16px;
+  font-weight: 500;
+}
+.main .section01 .container .left01 .bottom {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  background-color: #f00;
 }
 .main .section01 .container .right01 {
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: 24px;
+  min-width: 0;
   height: 100%;
 }
 .main .section01 .container .right01 .top02 {
   display: flex;
   flex: 1;
   flex-direction: column;
+  min-width: 0;
   min-height: 0;
   border: 1px solid #f00;
 }
 .main .section01 .container .right01 .top02 .img {
   flex: 1;
-  min-height: 0;
   width: 100%;
+  min-height: 0;
   overflow: hidden;
 }
 .main .section01 .container .right01 .top02 .img img {
@@ -135,6 +177,7 @@
   display: flex;
   flex: 1;
   gap: 24px;
+  min-width: 0;
   min-height: 0;
   border: 1px solid #fff;
 }
@@ -143,24 +186,28 @@
   flex: 1;
   flex-direction: column;
   gap: 24px;
+  min-width: 0;
   border: 1px solid #fff;
 }
 .main .section01 .container .right01 .bottom02 .left03 .top,
 .main .section01 .container .right01 .bottom02 .left03 .bottom {
   flex: 1;
+  min-width: 0;
   min-height: 0;
   border: 1px solid #f00;
 }
 .main .section01 .container .right01 .bottom02 .right03 {
-  border: 1px solid #fff;
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: 24px;
+  min-width: 0;
+  border: 1px solid #fff;
 }
 .main .section01 .container .right01 .bottom02 .right03 .top,
 .main .section01 .container .right01 .bottom02 .right03 .bottom {
   flex: 1;
+  min-width: 0;
   min-height: 0;
   border: 1px solid #f00;
 }
