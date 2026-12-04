@@ -1,27 +1,25 @@
 .header {
   display: flex;
   position: fixed;
-  align-items: center;
-  justify-content: center;
-  height: 100px;
-  padding: 0 40px;
-  width: 100%;
-  border: 1px solid #f00;
-  background-color: #fff;
   top: 0;
   left: 0;
   z-index: 99;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100px;
+  padding: 0 40px;
+  background-color: #fff;
+  transition: transform 0.4s;
 }
 .header .container {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #f00;
 }
 .header .container .logo {
   position: absolute;
   left: 0;
-  border: 1px solid #f00;
 }
 .header .container .logo img {
   align-items: center;
@@ -33,13 +31,11 @@
   align-items: center;
   justify-content: center;
   gap: 40px;
-  border: 1px solid #f00;
 }
 .header .container .nav .list li {
   padding: 10px 20px;
   font-size: 22px;
   font-weight: 700;
-  border: 1px solid #f00;
 }
 .header .container .menubar {
   display: flex;
@@ -50,26 +46,18 @@
   gap: 10px;
   font-size: 18px;
   font-weight: 500;
-  border: 1px solid #f00;
 }
 .header .container .menubar .help {
   padding: 5px 10px;
-  border: 1px solid #f00;
 }
 .header .container .menubar .lang {
   padding: 5px 10px;
-  border: 1px solid #f00;
 }
 .header .container .menubar .search {
   padding: 5px 10px;
-  border: 1px solid #f00;
 }
 .header .container .menubar .menu {
   padding: 5px 10px;
-  border: 1px solid #f00;
-}
-.header {
-  transition: transform 0.4s;
 }
 .header.hide {
   transform: translateY(-100%);
@@ -83,7 +71,7 @@
 }
 .main .section01 {
   max-width: 1400px;
-  min-height: 100vh;
+  height: calc(100vh - 100px);
   margin: 0 auto;
   background-color: #111;
 }
@@ -94,42 +82,90 @@
   justify-content: center;
   gap: 24px;
   width: 100%;
-  height: auto;
+  height: 100%;
   border: 1px solid #00f;
 }
 .main .section01 .container .left01 {
   display: flex;
   flex: 1;
+  flex-direction: column;
   height: 100%;
+  background-color: brown;
   border: 1px solid #f00;
 }
 .main .section01 .container .left01 .img {
+  flex-shrink: 0;
   width: 100%;
   height: 400px;
   overflow: hidden;
 }
 .main .section01 .container .left01 .img img {
+  width: 100%;
+  height: 100%;
   -o-object-fit: cover;
      object-fit: cover;
 }
-.main .section01 .container .right02 {
+.main .section01 .container .right01 {
   display: flex;
   flex: 1;
+  flex-direction: column;
+  gap: 24px;
   height: 100%;
+}
+.main .section01 .container .right01 .top02 {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
   border: 1px solid #f00;
 }
-.main .section01 .container .right02 .img {
+.main .section01 .container .right01 .top02 .img {
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  height: 400px;
   overflow: hidden;
 }
-.main .section01 .container .right02 .img img {
+.main .section01 .container .right01 .top02 .img img {
+  width: 100%;
+  height: 100%;
   -o-object-fit: cover;
      object-fit: cover;
 }
-.main .section01 .section02 {
+.main .section01 .container .right01 .bottom02 {
+  display: flex;
+  flex: 1;
+  gap: 24px;
+  min-height: 0;
+  border: 1px solid #fff;
+}
+.main .section01 .container .right01 .bottom02 .left03 {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+}
+.main .section01 .container .right01 .bottom02 .left03 .top,
+.main .section01 .container .right01 .bottom02 .left03 .bottom {
+  flex: 1;
+  min-height: 0;
+  border: 1px solid #f00;
+}
+.main .section01 .container .right01 .bottom02 .right03 {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+}
+.main .section01 .container .right01 .bottom02 .right03 .top,
+.main .section01 .container .right01 .bottom02 .right03 .bottom {
+  flex: 1;
+  min-height: 0;
+  border: 1px solid #f00;
+}
+
+.section02 {
   max-width: 1400px;
   height: 1000px;
   margin: 0 auto;
-  background-color: #111;
+  background-color: #444;
 }
