@@ -1,11 +1,16 @@
 .header {
   display: flex;
-  position: relative;
+  position: fixed;
   align-items: center;
   justify-content: center;
   height: 100px;
-  margin: 0 40px;
+  padding: 0 40px;
+  width: 100%;
   border: 1px solid #f00;
+  background-color: #fff;
+  top: 0;
+  left: 0;
+  z-index: 99;
 }
 .header .container {
   display: flex;
@@ -27,8 +32,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #f00;
   gap: 40px;
+  border: 1px solid #f00;
 }
 .header .container .nav .list li {
   padding: 10px 20px;
@@ -63,9 +68,68 @@
   padding: 5px 10px;
   border: 1px solid #f00;
 }
+.header {
+  transition: transform 0.4s;
+}
+.header.hide {
+  transform: translateY(-100%);
+}
 
+.main {
+  padding-top: 100px;
+}
+.main .floating {
+  position: fixed;
+}
 .main .section01 {
+  max-width: 1400px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: #111;
+}
+.main .section01 .container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
   width: 100%;
-  height: 100vh;
+  height: auto;
+  border: 1px solid #00f;
+}
+.main .section01 .container .left01 {
+  display: flex;
+  flex: 1;
+  height: 100%;
+  border: 1px solid #f00;
+}
+.main .section01 .container .left01 .img {
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+}
+.main .section01 .container .left01 .img img {
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.main .section01 .container .right02 {
+  display: flex;
+  flex: 1;
+  height: 100%;
+  border: 1px solid #f00;
+}
+.main .section01 .container .right02 .img {
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+}
+.main .section01 .container .right02 .img img {
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.main .section01 .section02 {
+  max-width: 1400px;
+  height: 1000px;
+  margin: 0 auto;
   background-color: #111;
 }
