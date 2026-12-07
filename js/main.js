@@ -68,9 +68,8 @@ const newsData = [
 ];
 
 const newsThumb = document.querySelector(".news-thumb");
-newsThumb.innerHTML = `<div class="news-track">${newsData
-  .map((item) => `<img src="${item.img}" alt="" />`)
-  .join("")}</div>`;
+const newsImages = newsData.map((item) => `<img src="${item.img}" alt="" />`).join("");
+newsThumb.innerHTML = `<div class="news-track">${newsImages}</div>`;
 const newsTrack = newsThumb.querySelector(".news-track");
 const newsContent = document.querySelector(".news-content");
 const newsTitle = newsContent.querySelector(".heading03");
@@ -99,7 +98,7 @@ function showNews(index) {
 
 function startNewsTimer() {
   clearInterval(newsTimer);
-  newsTimer = setInterval(() => showNews(newsIndex + 1), 6 000);
+  newsTimer = setInterval(() => showNews(newsIndex + 1), 6000);
 }
 
 newsPrev.addEventListener("click", () => {
