@@ -1,4 +1,9 @@
 @use "vars" as *;
+$header-height: 120px;
+// 섹션 시작점에 부드럽게 맞춤
+html {
+  scroll-snap-type: y proximity;
+}
 .header {
   display: flex;
   position: fixed;
@@ -8,14 +13,10 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 120px;
+  height: $header-height;
   padding: 0 40px;
-  background-color: transparent;
+  background-color: #fff;
   color: black;
-  transition:
-    transform 0.4s,
-    background-color 0.4s,
-    color 0.4s;
   .container {
     display: flex;
     position: relative;
@@ -69,12 +70,6 @@
       }
     }
   }
-  &.hide {
-    transform: translateY(-100%);
-  }
-  &.dark {
-    background-color: #fff;
-  }
   &.active {
     color: $sub-color;
   }
@@ -86,8 +81,9 @@
   }
   .section01 {
     width: 100%;
-    height: calc(100vh - 120px);
-    margin-top: 120px;
+    height: 100vh;
+    padding-top: $header-height;
+    scroll-snap-align: start;
     background-color: #444;
     .swiper {
       --swiper-pagination-color: #fff;
@@ -145,7 +141,8 @@
   .section02 {
     width: 100%;
     height: 100vh;
-    padding: 100px 0;
+    padding: ($header-height + 40px) 0 100px;
+    scroll-snap-align: start;
     background-color: #f2f2f0;
     .container {
       display: flex;
@@ -165,7 +162,7 @@
         min-width: 0;
         height: 100%;
         // 오른쪽 위
-        .top01 {
+        .left {
           display: flex;
           flex: 1 1 0;
           flex-direction: column;
@@ -252,7 +249,7 @@
           }
         }
       }
-      .right01 {
+      .right {
         display: flex;
         flex: 1;
         flex-direction: column;
@@ -279,14 +276,19 @@
             min-height: 0;
             overflow: hidden;
             position: relative;
-            border-radius: 20px;
+            img {
+              display: block;
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+            }
             .caption {
               position: absolute;
               bottom: 0;
               left: 0;
               width: 100%;
-              padding: 48px 24px 20px;
-              background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+              padding: 10px 16px;
+              background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2));
               color: #fff;
               line-height: 1.4;
               text-align: left;
@@ -302,12 +304,6 @@
                 white-space: nowrap;
               }
             }
-            img {
-              display: block;
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-            }
           }
         }
       }
@@ -316,12 +312,157 @@
 
   .section03 {
     width: 100%;
-    height: 1000px;
+    height: 100vh;
+    padding: ($header-height + 40px) 0 100px;
+    scroll-snap-align: start;
     background-color: #444;
+    color: #fff;
     .container {
       max-width: 1400px;
       height: 100%;
       margin: 0 auto;
+      .top {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        min-width: 0;
+        height: 100%;
+        .sub-title {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: -8px;
+          color: $sub-color;
+          font-size: 20px;
+          font-weight: 700;
+          &:before {
+            width: 40px;
+            height: 3px;
+            background-color: $sub-color;
+            content: "";
+          }
+        }
+        .headline {
+          height: 33px;
+          font-size: clamp(20px, 2.2vw, 32px);
+          font-weight: 800;
+          line-height: 33px;
+          text-align: left;
+          white-space: nowrap;
+        }
+        // 4단 1열 탭
+        .img-grid {
+          display: grid;
+          flex: none;
+          grid-template-columns: repeat(4, 1fr);
+          height: 80px;
+          .img-box,
+          .more {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            padding: 0 24px;
+            border-bottom: 4px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition:
+              opacity 0.3s,
+              border-color 0.3s;
+            .title {
+              overflow: hidden;
+              font-size: 20px;
+              font-weight: 700;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
+          }
+          .img-box {
+            opacity: 0.5;
+            &.active {
+              border-bottom-color: $sub-color;
+              opacity: 1;
+            }
+          }
+          .more {
+            justify-content: flex-end;
+            opacity: 0.8;
+            &:hover {
+              opacity: 1;
+            }
+          }
+        }
+        .tab-panel {
+          display: flex;
+          flex: 1;
+          align-items: center;
+          gap: 48px;
+          min-height: 0;
+          transition: opacity 0.4s;
+          &.is-fade {
+            opacity: 0;
+          }
+          .panel-img {
+            flex: 1.2;
+            min-width: 0;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 20px;
+            img {
+              display: block;
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+            }
+          }
+          .panel-text {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            min-width: 0;
+            height: 100%;
+            .panel-title {
+              font-size: 32px;
+              font-weight: 800;
+              line-height: 1.4;
+            }
+            .panel-desc {
+              display: -webkit-box;
+              min-height: 0;
+              margin-top: 24px;
+              overflow: hidden;
+              font-size: 18px;
+              line-height: 1.6;
+              margin-bottom: 16px;
+              -webkit-box-orient: vertical;
+              // 화면 높이에 맞춰 줄 수 조절
+              -webkit-line-clamp: 3;
+              @media (min-height: 800px) {
+                -webkit-line-clamp: 6;
+              }
+              @media (min-height: 900px) {
+                -webkit-line-clamp: 9;
+              }
+              @media (min-height: 1000px) {
+                -webkit-line-clamp: 12;
+              }
+            }
+            .panel-more {
+              flex: none;
+              align-self: flex-start;
+              margin-top: auto;
+              padding: 14px 40px;
+              border-radius: 30px;
+              background-color: $sub-color;
+              color: #fff;
+              font-size: 18px;
+              font-weight: 700;
+              transition: opacity 0.3s;
+              &:hover {
+                opacity: 0.85;
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
