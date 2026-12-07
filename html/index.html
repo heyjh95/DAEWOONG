@@ -19,7 +19,11 @@
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_back,arrow_back_ios,arrow_forward_ios,arrow_forward,arrow_outward,menu,search"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_back,arrow_back_ios,arrow_forward,arrow_forward_ios,arrow_outward,group,laptop,link,menu,newspaper,search"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
@@ -53,6 +57,24 @@
         </div>
       </div>
     </header>
+    <nav class="side-nav" aria-label="섹션 바로가기">
+      <a href="#news">
+        <span class="material-symbols-outlined" aria-hidden="true">newspaper</span>
+        NEWS
+      </a>
+      <a href="#culture">
+        <span class="material-symbols-outlined" aria-hidden="true">group</span>
+        CULTURE
+      </a>
+      <a href="#business">
+        <span class="material-symbols-outlined" aria-hidden="true">laptop</span>
+        BUSINESS
+      </a>
+      <a href="#guide">
+        <span class="material-symbols-outlined" aria-hidden="true">link</span>
+        GUIDE
+      </a>
+    </nav>
     <main class="main">
       <section class="section01">
         <div class="swiper main-swiper">
@@ -88,12 +110,16 @@
           <div class="swiper-pagination"></div>
         </div>
       </section>
-      <section class="section02">
+      <section class="section02" id="news">
         <div class="container">
+          <div class="section-title">
+            <p class="sub-title">DAEWOONG의 성장</p>
+            <h2 class="headline">대웅은 매일 성장합니다.</h2>
+          </div>
           <div class="left-box">
             <div class="left">
               <div class="heading-box">
-                <h2 class="heading01">News</h2>
+                <h2 class="heading01">대웅의 새로운 소식</h2>
                 <div class="btn">
                   <span class="material-symbols-outlined btn1 news-prev"> arrow_back_ios </span>
                   <span class="material-symbols-outlined btn2 news-next"> arrow_forward_ios </span>
@@ -117,7 +143,6 @@
             </div>
           </div>
           <div class="right">
-            <h2 class="headline">대웅은 매일 성장합니다.</h2>
             <div class="img-grid">
               <div class="img-box">
                 <img src="../images/main/image02.webp" alt="" />
@@ -151,11 +176,13 @@
           </div>
         </div>
       </section>
-      <section class="section03">
+      <section class="section03" id="culture">
         <div class="container">
           <div class="top">
-            <p class="sub-title">대웅제약의 문화</p>
-            <h2 class="headline">대웅은 자율적으로 일하고, 깊이 몰입합니다.</h2>
+            <div class="section-title">
+              <p class="sub-title">DAEWOONG의 일하는 방식</p>
+              <h2 class="headline">대웅은 자율적으로 일하고, 깊이 몰입합니다.</h2>
+            </div>
             <div class="img-grid" role="tablist">
               <div class="img-box active" role="tab" tabindex="0" aria-selected="true">
                 <h3 class="title">임상개발팀 | 임보현</h3>
@@ -198,7 +225,227 @@
           </div>
         </div>
       </section>
+      <section class="section04" id="business">
+        <div class="container">
+          <div class="vision">
+            <h2 class="sub-title">DAEWOONG이 나아가는 방향</h2>
+            <p class="quote">“대웅은 고객과 사회,<br />우리 모두가 함께 잘 되는 길을 고민합니다.”</p>
+          </div>
+          <div class="split">
+            <ul class="org">
+              <li class="card active" tabindex="0">
+                <div class="text">
+                  <h3 class="title">디지털 헬스케어</h3>
+                  <p class="lead">환자 중심의 디지털 기술로 의료 혁신을 선도</p>
+                  <p class="desc">헬스케어의 경계를 확장하는 기술로, 사람 중심의 새로운 가치를 창출합니다.</p>
+                </div>
+              </li>
+              <li class="card" tabindex="0">
+                <div class="text">
+                  <h3 class="title">인재육성</h3>
+                  <p class="lead">잠재력 있는 인재를 발굴 및 양성하여 삶의 질 향상에 공헌</p>
+                  <p class="desc">
+                    다양한 역량이 빛날 수 있는 환경을 조성해 모두가 더 나은 내일을 꿈꿀 수 있도록 합니다.
+                  </p>
+                </div>
+              </li>
+              <li class="card" tabindex="0">
+                <div class="text">
+                  <h3 class="title">R&amp;D</h3>
+                  <p class="lead">혁신적인 신약 연구개발을 이끌고 있는 한계를 넘는 R&amp;D</p>
+                  <p class="desc">데이터와 실험에 기반한 정밀한 신약 개발, 그 중심에 대웅의 R&amp;D가 있습니다.</p>
+                </div>
+              </li>
+              <li class="card" tabindex="0">
+                <div class="text">
+                  <h3 class="title">최고품질</h3>
+                  <p class="lead">글로벌 기준을 뛰어넘는 품질로 신뢰를 완성</p>
+                  <p class="desc">생산부터 관리까지 철저한 품질 시스템으로 안심할 수 있는 의약품을 만듭니다.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="preview">
+              <img class="active" src="../images/main/sec0403.jpg" alt="디지털 헬스케어" />
+              <img src="../images/main/sec0404.jpg" alt="인재육성" />
+              <img src="../images/main/sec0401.jpg" alt="R&amp;D" />
+              <img src="../images/main/sec0402.jpg" alt="최고품질" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section05" id="guide">
+        <div class="container">
+          <div class="section-title">
+            <p class="sub-title">DAEWOONG <em>바로가기</em></p>
+            <h2 class="headline">대웅에 대해 궁금한 정보를 바로 만나보세요.</h2>
+          </div>
+          <ul class="guide">
+            <li class="group">
+              <h3 class="title">미래 대웅인을 위한</h3>
+              <ul class="links">
+                <li>
+                  <a href="">WHO IS DAEWOONG<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+                </li>
+                <li>
+                  <a href="">직무 소개<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+                </li>
+                <li>
+                  <a href="">채용 공고<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+                </li>
+              </ul>
+            </li>
+            <li class="group">
+              <h3 class="title">파트너를 위한</h3>
+              <ul class="links">
+                <li>
+                  <a href="">신약 파이프라인<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+                </li>
+                <li>
+                  <a href="">플랫폼 기술<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+                </li>
+                <li>
+                  <a href="">연구소 소개<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+                </li>
+              </ul>
+            </li>
+            <li class="group">
+              <h3 class="title">투자자를 위한</h3>
+              <ul class="links">
+                <li>
+                  <a href="">재무정보<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+                </li>
+                <li>
+                  <a href="">주가정보<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+                </li>
+                <li>
+                  <a href="">공시정보<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+                </li>
+              </ul>
+            </li>
+            <li class="group">
+              <h3 class="title">건강한 삶을 위한</h3>
+              <ul class="links">
+                <li>
+                  <a href="">제품검색<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+                </li>
+                <li>
+                  <a href="">판매약국찾기<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+                </li>
+                <li>
+                  <a href="">제품소식<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
     </main>
-    <footer class="footer"></footer>
+    <footer class="footer">
+      <div class="container">
+        <div class="info">
+          <img class="logo" src="../images/common/daewoong-logo-white.svg" alt="DAEWOONG" />
+          <dl class="company">
+            <div>
+              <dt>대표자</dt>
+              <dd>이창재, 박성수</dd>
+            </div>
+            <div>
+              <dt>주소</dt>
+              <dd>서울시 강남구 봉은사로 114길 12(삼성동)</dd>
+            </div>
+            <div>
+              <dt>사업자등록번호</dt>
+              <dd>124-86-01143</dd>
+            </div>
+          </dl>
+          <dl class="company">
+            <div>
+              <dt>대표번호</dt>
+              <dd><a href="tel:02-550-8800">02-550-8800</a></dd>
+            </div>
+            <div>
+              <dt>소비자 상담실</dt>
+              <dd><a href="tel:080-550-8308">080-550-8308~9</a></dd>
+            </div>
+          </dl>
+          <div class="channel">
+            <ul class="social">
+              <li>
+                <a href="" aria-label="YouTube">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1Z"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="" aria-label="Instagram">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle fill="currentColor" cx="17.3" cy="6.7" r="1.3"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="" aria-label="LinkedIn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 8v9h3v-9Zm1.5-4.8a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM10.5 10v9h3v-4.7c0-2.5 3-2.700 3 0V19h3v-5.7c0-4.200-4.600-4-6-2V10Z"/></svg>
+                </a>
+              </li>
+            </ul>
+            <button class="family" type="button">Family site</button>
+          </div>
+        </div>
+        <div class="menu">
+          <div class="sitemap">
+            <dl>
+              <dt><a href="">기업정보</a></dt>
+              <dd><a href="">소개</a></dd>
+              <dd><a href="">기업문화</a></dd>
+              <dd><a href="">연혁</a></dd>
+              <dd><a href="">글로벌 네트워크</a></dd>
+            </dl>
+            <dl>
+              <dt><a href="">연구개발</a></dt>
+              <dd><a href="">R&amp;D Overview</a></dd>
+              <dd><a href="">연구분야</a></dd>
+              <dd><a href="">파이프라인</a></dd>
+              <dd><a href="">오픈 콜라보레이션</a></dd>
+            </dl>
+            <dl>
+              <dt><a href="">제품정보</a></dt>
+              <dd><a href="">제품검색</a></dd>
+              <dd><a href="">판매약국 찾기</a></dd>
+              <dd><a href="">제품소식</a></dd>
+            </dl>
+            <dl>
+              <dt><a href="">투자정보</a></dt>
+              <dd><a href="">IR Highlights</a></dd>
+              <dd><a href="">재무정보</a></dd>
+              <dd><a href="">주가정보</a></dd>
+              <dd><a href="">공시정보</a></dd>
+              <dd><a href="">IR 자료실</a></dd>
+            </dl>
+            <dl>
+              <dt><a href="">ESG</a></dt>
+              <dd><a href="">지속가능경영</a></dd>
+              <dd><a href="">Environmental</a></dd>
+              <dd><a href="">Social</a></dd>
+              <dd><a href="">Governance</a></dd>
+            </dl>
+            <dl>
+              <dt><a href="">뉴스룸</a></dt>
+              <dd><a href="">스토리</a></dd>
+              <dd><a href="">미디어 라이브러리</a></dd>
+            </dl>
+            <dl>
+              <dt><a href="">채용</a></dt>
+            </dl>
+          </div>
+          <ul class="policy">
+            <li><a href="">개인정보처리방침</a></li>
+            <li><a href="">이용약관</a></li>
+            <li><a href="">고객 상담</a></li>
+            <li><a href="">소비자 분쟁해결기준</a></li>
+            <li><a href="">의약품 부작용 피해 구제 사업</a></li>
+            <li><a href="">이상사례 보고</a></li>
+          </ul>
+          <p class="copyright">Copyright 2025 DAEWOONG PHARMACEUTICAL CO.,LTD. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

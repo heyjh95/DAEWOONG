@@ -3,8 +3,9 @@ new Swiper(".main-swiper", {
   loop: true,
   speed: 800,
   autoplay: {
-    delay: 5000,
+    delay: 3000,
     disableOnInteraction: false,
+    pauseOnMouseEnter: true, // 마우스를 올리면 멈춤
   },
   pagination: {
     el: ".main-swiper .swiper-pagination",
@@ -60,8 +61,13 @@ function showNews(index) {
   }, 400);
 }
 
+// 뉴스 상자에 마우스를 올리면 멈춤
+const newsBox = document.querySelector(".section02 .left");
+let isNewsHover = false;
+
 function startNewsTimer() {
   clearInterval(newsTimer);
+  if (isNewsHover) return; // 올려둔 채 화살표를 눌러도 다시 돌지 않게
   newsTimer = setInterval(() => showNews(newsIndex + 1), 6000);
 }
 
@@ -74,6 +80,15 @@ newsNext.addEventListener("click", () => {
   startNewsTimer();
 });
 [newsPrev, newsNext].forEach((el) => (el.style.cursor = "pointer"));
+
+newsBox.addEventListener("mouseenter", () => {
+  isNewsHover = true;
+  clearInterval(newsTimer);
+});
+newsBox.addEventListener("mouseleave", () => {
+  isNewsHover = false;
+  startNewsTimer();
+});
 
 startNewsTimer();
 
@@ -115,7 +130,11 @@ const panelImg = tabPanel.querySelector(".panel-img img");
 const panelTitle = tabPanel.querySelector(".panel-title");
 const panelDesc = tabPanel.querySelector(".panel-desc");
 
-let tabTimer;
+const DISSOLVE_TIME = 250;
+let tabGhost;
+
+// 전환 전에 이미지를 미리 받아 빈 화면이 보이지 않게 함
+tabData.forEach((item) => (new Image().src = item.img));
 
 function selectTab(tab, index) {
   if (tab.classList.contains("active")) return;
@@ -125,23 +144,102 @@ function selectTab(tab, index) {
     el.setAttribute("aria-selected", el === tab);
   });
 
-  tabPanel.classList.add("is-fade");
-  clearTimeout(tabTimer);
-  tabTimer = setTimeout(() => {
-    const item = tabData[index];
-    panelImg.src = item.img;
-    panelTitle.textContent = item.title;
-    panelDesc.innerHTML = item.desc.join("<br /><br />");
-    tabPanel.classList.remove("is-fade");
-  }, 400);
+  // 크로스 디졸브: 이전 화면을 복제해 위에 덮고, 아래 내용을 바꾼 뒤 서서히 지움
+  tabGhost?.remove();
+  tabGhost = tabPanel.cloneNode(true);
+  tabGhost.setAttribute("aria-hidden", "true");
+  tabGhost.inert = true;
+  Object.assign(tabGhost.style, {
+    position: "absolute",
+    top: `${tabPanel.offsetTop}px`,
+    left: `${tabPanel.offsetLeft}px`,
+    width: `${tabPanel.offsetWidth}px`,
+    height: `${tabPanel.offsetHeight}px`,
+    pointerEvents: "none",
+  });
+  tabPanel.after(tabGhost);
+
+  const item = tabData[index];
+  panelImg.src = item.img;
+  panelTitle.textContent = item.title;
+  panelDesc.innerHTML = item.desc.join("<br /><br />");
+
+  const ghost = tabGhost;
+  ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DISSOLVE_TIME, fill: "forwards" }).onfinish = () =>
+    ghost.remove();
 }
 
+// 탭에 마우스를 올리면 해당 내용 선택, 5초 자동 전환은 멈추지 않음
+let tabTimer;
+
+function startTabTimer() {
+  clearInterval(tabTimer);
+  tabTimer = setInterval(() => {
+    const next = ([...tabs].findIndex((el) => el.classList.contains("active")) + 1) % tabs.length;
+    selectTab(tabs[next], next);
+  }, 5000);
+}
+
+// 직접 고르면 그때부터 다시 5초
 tabs.forEach((tab, index) => {
-  tab.addEventListener("click", () => selectTab(tab, index));
-  tab.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      selectTab(tab, index);
-    }
-  });
+  const select = () => {
+    selectTab(tab, index);
+    startTabTimer();
+  };
+  tab.addEventListener("mouseenter", select);
+  tab.addEventListener("focus", select);
+  tab.addEventListener("click", select);
 });
+
+startTabTimer();
+
+// 섹션4: 마우스를 올리면 해당 이미지 선택, 5초 자동 전환은 멈추지 않음
+const cards = document.querySelectorAll(".section04 .card");
+const previews = document.querySelectorAll(".section04 .preview img");
+let previewIndex = 0;
+let previewTimer;
+
+function showPreview(index) {
+  previewIndex = index;
+  cards.forEach((el, i) => el.classList.toggle("active", i === index));
+  previews.forEach((el, i) => el.classList.toggle("active", i === index));
+}
+
+function startPreviewTimer() {
+  clearInterval(previewTimer);
+  previewTimer = setInterval(() => showPreview((previewIndex + 1) % cards.length), 5000);
+}
+
+// 직접 고르면 그때부터 다시 5초
+cards.forEach((card, index) => {
+  const select = () => {
+    showPreview(index);
+    startPreviewTimer();
+  };
+  card.addEventListener("mouseenter", select);
+  card.addEventListener("focus", select);
+  card.addEventListener("click", select);
+});
+
+startPreviewTimer();
+
+// 왼쪽 메뉴: 화면 가운데에 걸친 섹션을 표시
+const sideLinks = document.querySelectorAll(".side-nav a");
+const sideTargets = [...sideLinks].map((link) => document.querySelector(link.hash));
+
+const sideNav = document.querySelector(".side-nav");
+const footer = document.querySelector(".footer");
+
+function updateSideNav() {
+  // 푸터가 보이기 시작하면 메뉴 숨김
+  sideNav.classList.toggle("hide", footer.getBoundingClientRect().top < window.innerHeight - 40);
+
+  const middle = window.innerHeight / 2;
+  const current = sideTargets.findLast((el) => el.offsetHeight && el.getBoundingClientRect().top <= middle);
+  sideLinks.forEach((link, i) => link.classList.toggle("active", sideTargets[i] === current));
+}
+
+window.addEventListener("scroll", updateSideNav, { passive: true });
+window.addEventListener("resize", updateSideNav);
+updateSideNav();
+
