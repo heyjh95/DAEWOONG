@@ -1,0 +1,620 @@
+@use "vars" as *;
+$header-height: 120px;
+$side-space: 112px;
+
+.about {
+  padding-top: $header-height;
+  background-color: #fff;
+  color: #000;
+
+  .container {
+    max-width: 1400px + $side-space * 2;
+    margin: 0 auto;
+    padding: 0 $side-space;
+  }
+
+  // 현재 위치
+  .components_Navi {
+    border-bottom: 1px solid $gray-02;
+    .container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 64px;
+      color: $gray-07;
+      font-size: 16px;
+      font-weight: 500;
+      a {
+        display: flex;
+      }
+      span {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        &:before {
+          width: 7px;
+          height: 7px;
+          border-top: 1.5px solid $gray-05;
+          border-right: 1.5px solid $gray-05;
+          content: "";
+          transform: rotate(45deg);
+        }
+        &[aria-current="page"] {
+          color: #000;
+          font-weight: 700;
+        }
+      }
+    }
+  }
+
+  // 섹션 1: 비주얼
+  .sec1 {
+    .img-box {
+      position: relative;
+      height: calc(100vh - #{$header-height + 64px});
+      min-height: 480px;
+      overflow: hidden;
+      background-color: #08191c;
+      > img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 70% center;
+      }
+      .container {
+        display: flex;
+        position: relative;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+        color: #fff;
+        h2 {
+          font-size: clamp(36px, 4vw, 64px);
+          font-weight: 800;
+          line-height: 1.2;
+          span {
+            color: $sub-color;
+          }
+        }
+        p {
+          margin-top: 32px;
+          font-size: clamp(18px, 1.5vw, 24px);
+          font-weight: 500;
+          line-height: 1.7;
+        }
+      }
+    }
+  }
+
+  // 화면보다 낮은 섹션은 화면 높이까지 키우고 내용을 세로 가운데에 둠
+  .sec2,
+  .sec3,
+  .sec4,
+  .sec5,
+  .sec6,
+  .sec7,
+  .sec8 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    > :not(.more) {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+
+  // 섹션 2~4 공통 제목
+  .title {
+    word-break: keep-all;
+    // 소제목 두 개는 한 줄에 나란히
+    .eyebrow,
+    .lead {
+      display: inline-block;
+    }
+    .eyebrow {
+      margin-right: 12px;
+      color: $sub-color;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .lead {
+      font-size: 22px;
+      font-weight: 700;
+    }
+    h2 {
+      margin-top: 24px;
+      font-family: "Pretendard", sans-serif;
+      font-size: clamp(28px, 2.6vw, 40px);
+      font-weight: 800;
+      line-height: 1.5;
+    }
+  }
+
+  // 자세히보기 버튼 (섹션 2, 5)
+  .more {
+    display: block;
+    width: max-content;
+    margin: 56px auto 0;
+    padding: 14px 48px;
+    border-radius: 30px;
+    background-color: #000;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    transition: opacity 0.3s;
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  // 섹션 2: 연혁 슬라이드
+  .sec2 {
+    $item-gap: 150px; // 연혁 사이 간격
+
+    padding: $header-height 0 40px;
+    .head {
+      position: relative;
+      margin-bottom: 56px;
+      text-align: center;
+      .arrows {
+        display: flex;
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        gap: 12px;
+        button {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 56px;
+          height: 56px;
+          border: 1px solid $gray-04;
+          border-radius: 50%;
+          background-color: #fff;
+          cursor: pointer;
+          transition:
+            color 0.3s,
+            border-color 0.3s,
+            opacity 0.3s;
+          &:hover {
+            border-color: $sub-color;
+            color: $sub-color;
+          }
+        }
+      }
+    }
+    // 끊김 없이 흐르는 연혁 (움직임은 about.js)
+    .history-slider {
+      overflow: hidden;
+    }
+    .history-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+    .item {
+      display: flex;
+      flex: none;
+      flex-direction: column;
+      width: calc((100vw - 336px) / 4.5); // 간격과 상관없이 사진 크기 유지
+      text-align: center;
+      margin-right: $item-gap; // gap 대신 margin: 두 벌의 길이가 정확히 같아야 이음새가 없음
+      .year {
+        position: relative;
+        padding-bottom: 28px;
+        color: $sub-color;
+        font-size: 36px;
+        font-weight: 800;
+        // 연표 선과 점 (슬라이드 간격까지 이어짐)
+        &:before {
+          position: absolute;
+          bottom: 5px;
+          left: 0;
+          width: calc(100% + #{$item-gap});
+          border-top: 2px solid $gray-03;
+          content: "";
+        }
+        &:after {
+          position: absolute;
+          bottom: 0;
+          left: calc(50% - 6px);
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background-color: $sub-color;
+          content: "";
+        }
+      }
+      .desc {
+        min-height: 3.2em; // 두 줄 높이를 맞춰 사진 위치 정렬
+        margin: 24px 0;
+        flex: 1;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.6;
+      }
+      .photo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 3 / 2;
+        overflow: hidden;
+        border: 1px solid $gray-04; // 흰 배경 제품 사진 테두리
+        border-radius: 12px;
+        background-color: #fff;
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+      }
+      // 현장 사진은 칸을 꽉 채움
+      &.scene .photo {
+        border: 0;
+        img {
+          object-fit: cover;
+        }
+      }
+    }
+  }
+
+  // 섹션 3: 철학
+  .sec3 {
+    padding: $header-height 0 40px;
+    text-align: center;
+    .win {
+      display: block;
+      width: 100%;
+      max-width: 1400px;
+      margin: 72px auto 0;
+    }
+  }
+
+  // 섹션 4: 4대 핵심 역량 (트리 구조: 좌 → 우 → 좌 → 우)
+  .sec4 {
+    $branch: 48px; // 줄기에서 카드까지의 거리
+    $group-gap: 96px; // 01·02와 03·04 사이 추가 간격
+    $tree-width: 1768px; // 트리 최대 폭
+
+    padding: 64px 0;
+    background-color: $gray-01;
+    .title {
+      text-align: center;
+    }
+    .power {
+      display: grid;
+      position: relative;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: $branch * 2;
+      row-gap: 24px;
+      margin-top: 40px;
+      margin-right: auto;
+      margin-bottom: $group-gap;
+      margin-left: auto;
+      max-width: $tree-width + 80px;
+      padding: 0 40px;
+      // 가운데 줄기
+      &:before {
+        position: absolute;
+        top: 0;
+        bottom: -$group-gap;
+        left: calc(50% - 1px);
+        border-left: 2px solid $gray-04;
+        content: "";
+      }
+      > li {
+        display: grid;
+        position: relative;
+        grid-template-columns: min(392px, 47%) minmax(0, 1fr); // 사진 | 글
+        grid-template-rows: repeat(4, auto) 1fr; // 남는 높이는 마지막 줄로
+        column-gap: 24px;
+        align-self: start;
+        word-break: keep-all;
+        &:nth-child(n + 3) {
+          top: $group-gap;
+        }
+        // 가지 (제목 밑줄과 같은 높이로 이어짐)
+        &:before {
+          position: absolute;
+          top: 84px;
+          width: $branch;
+          border-top: 2px solid $gray-04;
+          content: "";
+        }
+        // 줄기의 점
+        &:after {
+          position: absolute;
+          top: 77px;
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          background-color: $sub-color;
+          content: "";
+        }
+        // 두 칸씩 차지하며 한 칸씩 내려가 지그재그가 됨
+        @for $i from 1 through 4 {
+          &:nth-child(#{$i}) {
+            grid-row: #{$i} / span 2;
+          }
+        }
+        &:nth-child(odd) {
+          grid-column: 1;
+          &:before {
+            left: 100%;
+          }
+          &:after {
+            left: calc(100% + #{$branch - 8px});
+          }
+        }
+        &:nth-child(even) {
+          grid-column: 2;
+          &:before {
+            right: 100%;
+          }
+          &:after {
+            right: calc(100% + #{$branch - 8px});
+          }
+        }
+        > img {
+          grid-row: 1 / span 5;
+          width: 100%;
+          aspect-ratio: 4 / 3;
+          border-radius: 12px;
+          object-fit: cover;
+        }
+        .num {
+          color: $sub-color;
+          font-size: 18px;
+          font-weight: 800;
+        }
+        h3 {
+          padding-bottom: 12px;
+          border-bottom: 2px solid $gray-04;
+          font-size: 30px;
+          font-weight: 800;
+        }
+        ul {
+          margin-top: 14px;
+          li {
+            position: relative;
+            padding-left: 20px;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.5;
+            &:before {
+              position: absolute;
+              top: 11px;
+              left: 0;
+              width: 6px;
+              height: 6px;
+              border-radius: 50%;
+              background-color: $sub-color;
+              content: "";
+            }
+            & + li {
+              margin-top: 4px;
+            }
+          }
+        }
+        a {
+          display: flex;
+          align-items: center;
+          justify-self: start;
+          margin-top: 16px;
+          padding: 10px 24px;
+          border-radius: 30px;
+          background-color: #000;
+          color: #fff;
+          font-size: 16px;
+          font-weight: 700;
+          transition: opacity 0.3s;
+          &:hover {
+            opacity: 0.8;
+          }
+        }
+      }
+    }
+  }
+
+  // 섹션 5: 일하는 방식
+  .sec5 {
+    padding: $header-height 0 40px;
+    text-align: center;
+    word-break: keep-all;
+    .way {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      margin-top: 64px;
+      li {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 56px 32px;
+        border-radius: 20px;
+        background-color: $gray-01;
+        img {
+          width: 120px;
+          height: 120px;
+        }
+        h3 {
+          margin-top: 32px;
+          font-size: 32px;
+          font-weight: 800;
+          span {
+            display: block;
+            color: $sub-color;
+            font-size: 18px;
+            letter-spacing: 0.04em;
+          }
+        }
+        p {
+          margin-top: 24px;
+          font-size: 18px;
+          font-weight: 500;
+          line-height: 1.7;
+        }
+        // 두 카드의 강조 문장은 아래쪽에 맞춤
+        .point {
+          width: 100%;
+          margin-top: auto;
+          padding-top: 24px;
+          border-top: 1px solid $gray-03;
+          font-weight: 800;
+        }
+        p:not(.point) {
+          margin-bottom: 24px;
+        }
+      }
+    }
+  }
+
+  // 섹션 6: 성과
+  .sec6 {
+    padding: $header-height 0 40px;
+    background-color: $gray-01;
+    text-align: center;
+    word-break: keep-all;
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 72px;
+      li {
+        padding: 8px 16px;
+        & + li {
+          border-left: 1px solid $gray-03;
+        }
+        img {
+          width: 100px;
+          height: 102px;
+          margin: 0 auto 24px;
+        }
+        h3 {
+          font-size: 22px;
+          font-weight: 700;
+        }
+        .value {
+          margin-top: 16px;
+          font-size: 28px;
+          font-weight: 800;
+          strong {
+            margin-right: 4px;
+            color: $sub-color;
+            font-size: clamp(48px, 4.4vw, 72px);
+            font-variant-numeric: tabular-nums; // 숫자가 올라갈 때 흔들리지 않게
+            font-weight: 800;
+          }
+        }
+        .base {
+          margin-top: 8px;
+          color: $gray-07;
+          font-size: 15px;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
+  // 섹션 7: 사업 영역
+  .sec7 {
+    padding: $header-height 0 40px;
+    word-break: keep-all;
+    .title {
+      text-align: center;
+    }
+    .business {
+      max-width: 1100px;
+      margin: 56px auto 0;
+      li {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        padding: 28px 16px;
+        border-top: 1px solid $gray-03;
+        &:last-child {
+          border-bottom: 1px solid $gray-03;
+        }
+        img {
+          flex: none;
+          width: 72px;
+          height: 72px;
+        }
+        h3 {
+          font-size: 26px;
+          font-weight: 800;
+        }
+        p {
+          margin-top: 8px;
+          font-size: 17px;
+          font-weight: 500;
+          line-height: 1.7;
+        }
+      }
+    }
+  }
+
+  // 섹션 8: 계열사
+  .sec8 {
+    $card-gap: 20px;
+
+    padding: $header-height 0 80px;
+    background-color: $gray-01;
+    text-align: center;
+    word-break: keep-all;
+    .group {
+      margin-top: 56px;
+      h3 {
+        font-size: 24px;
+        font-weight: 800;
+      }
+      ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: $card-gap;
+        margin-top: 20px;
+      }
+      li {
+        display: flex;
+        flex-direction: column;
+        width: calc((100% - #{$card-gap * 4}) / 5);
+        padding: 16px 16px 24px;
+        border: 1px solid $gray-04; // 흰 배경 로고 테두리
+        border-radius: 12px;
+        background-color: #fff;
+        img {
+          width: 100%;
+          max-width: 240px;
+          margin: 0 auto;
+          aspect-ratio: 480 / 146;
+          object-fit: contain;
+        }
+        h4 {
+          margin-top: 12px;
+          padding-top: 16px;
+          border-top: 1px solid $gray-02;
+          font-size: 18px;
+          font-weight: 800;
+        }
+        p {
+          margin-top: 8px;
+          font-size: 15px;
+          font-weight: 500;
+          line-height: 1.6;
+        }
+        .tel {
+          margin-top: auto;
+          padding-top: 12px;
+          color: $gray-07;
+          a {
+            color: #000;
+            font-weight: 700;
+          }
+        }
+      }
+    }
+  }
+}

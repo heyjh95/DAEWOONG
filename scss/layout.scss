@@ -113,7 +113,7 @@ html {
   display: flex;
   position: fixed;
   top: calc(50% + #{$header-height * 0.5});
-  left: 16px;
+  left: 32px;
   z-index: 98;
   flex-direction: column;
   width: 80px;
@@ -608,7 +608,7 @@ html {
   }
   .section05 {
     width: 100%;
-    height: 100vh;
+    height: 80vh;
     padding: $header-height $side-space 100px;
     scroll-snap-align: start;
     background-color: #fff;
