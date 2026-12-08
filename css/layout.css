@@ -210,7 +210,7 @@ html {
   font-weight: 700;
 }
 .main .section02 .container .section-title .headline {
-  font-family: "Nanum Myeongjo", serif;
+  font-family: "Pretendard", san-serif;
   font-weight: 700;
   word-break: keep-all;
   font-size: clamp(24px, 3.8vh, 40px);
@@ -377,7 +377,7 @@ html {
   font-weight: 700;
 }
 .main .section03 .container .top .section-title .headline {
-  font-family: "Nanum Myeongjo", serif;
+  font-family: "Pretendard", san-serif;
   font-weight: 700;
   word-break: keep-all;
   font-size: clamp(24px, 3.8vh, 40px);
@@ -519,7 +519,7 @@ html {
   font-weight: 700;
 }
 .main .section04 .container .vision .quote {
-  font-family: "Nanum Myeongjo", serif;
+  font-family: "Pretendard", san-serif;
   font-weight: 700;
   word-break: keep-all;
   font-size: clamp(24px, 3.8vh, 40px);
@@ -638,7 +638,7 @@ html {
   font-weight: 700;
 }
 .main .section05 .container .section-title .headline {
-  font-family: "Nanum Myeongjo", serif;
+  font-family: "Pretendard", san-serif;
   font-weight: 700;
   word-break: keep-all;
   font-size: clamp(24px, 3.8vh, 40px);
